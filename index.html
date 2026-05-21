@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agile Armour × Slate — 18-Month Engagement Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1310;
+    --bg-deep: #080a08;
+    --bg-card: #161a16;
+    --bg-card-hover: #1d221d;
+    --ink: #e8e4d8;
+    --ink-dim: #a8a294;
+    --ink-faint: #6b6759;
+    --rule: #2a2e28;
+    --rule-bright: #3d4239;
+    --olive: #7a8052;
+    --olive-bright: #a3ab6e;
+    --rust: #b8593a;
+    --rust-bright: #d97755;
+    --bone: #d4cdb5;
+    --slate-money: #c9a567;
+    --agile-money: #88a87a;
+    --warn: #c47a3d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(122, 128, 82, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 90%, rgba(184, 89, 58, 0.04) 0%, transparent 50%);
+    min-height: 100vh;
+    padding-bottom: 180px;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 2;
+    padding: 32px 24px 24px;
+    border-bottom: 1px solid var(--rule);
+    background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 100%);
+  }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--olive-bright);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 32px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    color: var(--bone);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--rust-bright);
+    font-weight: 300;
+  }
+
+  .sub {
+    font-size: 12px;
+    color: var(--ink-dim);
+    margin-top: 12px;
+    line-height: 1.6;
+  }
+
+  .meta {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--rule-bright);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    font-size: 10px;
+    color: var(--ink-faint);
+  }
+
+  .meta .label { color: var(--ink-dim); display: block; letter-spacing: 0.15em; }
+  .meta .val { color: var(--bone); }
+
+  /* Triggers */
+  .triggers {
+    position: relative;
+    z-index: 2;
+    padding: 20px 24px;
+    background: var(--bg-deep);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .triggers-title {
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+    margin-bottom: 12px;
+  }
+
+  .triggers-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .trigger-card {
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--olive);
+    padding: 10px 12px;
+    border-radius: 2px;
+  }
+
+  .trigger-card .name {
+    font-size: 10.5px;
+    color: var(--bone);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .trigger-card .detail {
+    font-size: 9.5px;
+    color: var(--ink-dim);
+    line-height: 1.5;
+  }
+
+  /* Legend */
+  .legend {
+    position: relative;
+    z-index: 2;
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 10px;
+    color: var(--ink-dim);
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    z-index: 2;
+    padding: 40px 0 20px;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* Central river */
+  .river {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .river svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Phase strip — runs along the central river */
+  .phase-marker {
+    position: relative;
+    z-index: 3;
+    margin: 0 auto 32px;
+    width: fit-content;
+    padding: 6px 16px;
+    background: var(--bg-deep);
+    border: 1px solid var(--olive);
+    border-radius: 2px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--olive-bright);
+  }
+
+  .phase-marker.first { margin-top: 0; }
+
+  /* Event row */
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 60px 1fr;
+    align-items: center;
+    margin-bottom: 28px;
+    z-index: 2;
+  }
+
+  .row .spacer { width: 100%; }
+
+  .event {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 14px 16px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .row.left .event { margin-right: 0; }
+  .row.right .event { margin-left: 0; }
+
+  .event:hover, .event.active {
+    background: var(--bg-card-hover);
+    border-color: var(--olive-bright);
+    transform: translateY(-2px);
+  }
+
+  .event::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    bottom: -1px;
+    width: 3px;
+    background: var(--olive);
+  }
+
+  .row.left .event::before {
+    right: -1px;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .row.right .event::before {
+    left: -1px;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .event.milestone::before { background: var(--rust); }
+  .event.windfall::before { background: var(--slate-money); }
+  .event.exit::before { background: var(--warn); }
+
+  /* Connector from event to river dot */
+  .row::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    height: 1px;
+    background: var(--rule-bright);
+    z-index: 1;
+  }
+
+  .row.left::after {
+    right: 50%;
+    width: 30px;
+    margin-right: 6px;
+  }
+
+  .row.right::after {
+    left: 50%;
+    width: 30px;
+    margin-left: 6px;
+  }
+
+  /* River dot in center */
+  .river-dot {
+    position: relative;
+    z-index: 3;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--olive);
+    margin: 0 auto;
+    box-shadow: 0 0 0 2px var(--olive), 0 0 16px rgba(163, 171, 110, 0.5);
+  }
+
+  .river-dot.milestone {
+    background: var(--rust);
+    box-shadow: 0 0 0 2px var(--rust), 0 0 20px rgba(217, 119, 85, 0.6);
+  }
+
+  .river-dot.windfall {
+    background: var(--slate-money);
+    box-shadow: 0 0 0 2px var(--slate-money), 0 0 24px rgba(201, 165, 103, 0.7);
+    width: 14px;
+    height: 14px;
+  }
+
+  .river-dot.exit {
+    background: var(--warn);
+    box-shadow: 0 0 0 2px var(--warn), 0 0 20px rgba(196, 122, 61, 0.6);
+  }
+
+  /* Event content */
+  .event-month {
+    font-size: 9px;
+    color: var(--olive-bright);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .event.milestone .event-month { color: var(--rust-bright); }
+  .event.windfall .event-month { color: var(--slate-money); }
+  .event.exit .event-month { color: var(--warn); }
+
+  .event-title {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bone);
+    line-height: 1.25;
+    margin-bottom: 8px;
+  }
+
+  .event-desc {
+    font-size: 11px;
+    color: var(--ink-dim);
+    line-height: 1.55;
+    margin-bottom: 10px;
+  }
+
+  .event-desc em {
+    color: var(--rust-bright);
+    font-style: normal;
+  }
+
+  .event-trigger {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding: 3px 7px;
+    border: 1px solid var(--rule-bright);
+    border-radius: 2px;
+  }
+
+  .event-flow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule-bright);
+  }
+
+  .flow-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .flow-label {
+    font-size: 8px;
+    color: var(--ink-faint);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .flow-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    font-size: 12px;
+  }
+
+  .flow-val.slate { color: var(--slate-money); }
+  .flow-val.agile { color: var(--agile-money); }
+  .flow-val.neutral { color: var(--bone); }
+
+  /* Ticker (bottom, fixed) */
+  .ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg-deep);
+    border-top: 1px solid var(--rule-bright);
+    padding: 16px 20px;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.4);
+  }
+
+  .ticker-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .ticker-block .label {
+    font-size: 8.5px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 4px;
+  }
+
+  .ticker-block .value {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .ticker-block .value.slate { color: var(--slate-money); }
+  .ticker-block .value.agile { color: var(--agile-money); }
+  .ticker-block .value.neutral { color: var(--bone); }
+  .ticker-block .value.ratio { color: var(--olive-bright); font-size: 20px; }
+
+  .ticker-block .sub {
+    font-size: 9.5px;
+    color: var(--ink-dim);
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .ticker-bottom {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ticker-phase {
+    font-size: 10px;
+    color: var(--ink-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .ticker-phase strong {
+    color: var(--bone);
+    font-weight: 500;
+  }
+
+  /* Footnote */
+  .footnote {
+    padding: 32px 24px 24px;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+    max-width: 720px;
+    margin: 0 auto;
+    font-style: italic;
+  }
+
+  .footnote em { color: var(--ink-dim); font-style: normal; }
+
+  /* Mobile-specific tightening */
+  @media (max-width: 560px) {
+    .header { padding: 24px 16px 20px; }
+    .triggers { padding: 16px 16px; }
+    .triggers-grid { grid-template-columns: 1fr; }
+    .legend { padding: 12px 16px; }
+    h1 { font-size: 26px; }
+
+    .timeline {
+      padding: 28px 16px 20px;
+    }
+
+    /* Stack events on small screens — river moves to left edge */
+    .row {
+      grid-template-columns: 40px 1fr;
+      margin-bottom: 22px;
+    }
+    .row.left .spacer, .row.right .spacer {
+      display: none;
+    }
+    .row.left .event, .row.right .event {
+      grid-column: 2;
+    }
+    .row.left .event::before {
+      right: auto;
+      left: -1px;
+      border-radius: 4px 0 0 4px;
+    }
+    .row .river-dot {
+      grid-column: 1;
+      grid-row: 1;
+      justify-self: center;
+    }
+    .row::after {
+      left: 40px !important;
+      right: auto !important;
+      width: 16px !important;
+      margin: 0 !important;
+      top: 50%;
+    }
+    .river {
+      left: 20px;
+      transform: none;
+      width: 20px;
+    }
+    .phase-marker {
+      margin-left: 0;
+      margin-right: auto;
+    }
+
+    .event-title { font-size: 14px; }
+    .event-desc { font-size: 10.5px; }
+
+    .ticker { padding: 14px 16px; }
+    .ticker-block .value { font-size: 19px; }
+    .ticker-block .value.ratio { font-size: 17px; }
+    .footnote { padding: 24px 16px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Agile Armour Oy × Slate Solutions LLC</div>
+  <h1>The river of <em>obligation</em> and <em>compensation</em></h1>
+  <div class="sub">A scenario walkthrough of the proposed 18-month engagement, showing how each commercial mechanism — retainer, SCD, project SOW, commission, tail — activates over time. Numbers illustrative; structure per the 20 May 2026 commercial summary.</div>
+  <div class="meta">
+    <div><span class="label">Period</span><span class="val">Jun 2026 – Nov 2027</span></div>
+    <div><span class="label">Scenario</span><span class="val">Realistic mid-case</span></div>
+  </div>
+</div>
+
+<div class="triggers">
+  <div class="triggers-title">Mechanisms in play</div>
+  <div class="triggers-grid">
+    <div class="trigger-card"><div class="name">Monthly retainer</div><div class="detail">€3,900/mo · 20 advisory hrs · €200/hr overage</div></div>
+    <div class="trigger-card"><div class="name">Ukraine SOW</div><div class="detail">Origination + mgmt + deliverables · €40–60k</div></div>
+    <div class="trigger-card"><div class="name">Croatia MOD SOW</div><div class="detail">2.5% success fee · milestone-based</div></div>
+    <div class="trigger-card"><div class="name">SCD mechanism</div><div class="detail">30-day window · pursue or revert</div></div>
+    <div class="trigger-card"><div class="name">Civilian commission</div><div class="detail">12–15% on direct channel</div></div>
+    <div class="trigger-card"><div class="name">Wholesale commission</div><div class="detail">8–12% on distributor flow</div></div>
+    <div class="trigger-card"><div class="name">MOD commission</div><div class="detail">1.5–3.5% · milestone success</div></div>
+    <div class="trigger-card"><div class="name">36-month tail</div><div class="detail">Protection on introduced accounts</div></div>
+  </div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background: var(--olive);"></div><span>Standard</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background: var(--rust);"></div><span>Milestone / SCD</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background: var(--slate-money);"></div><span>Revenue event</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background: var(--warn);"></div><span>Exit</span></div>
+</div>
+
+<div class="timeline" id="timeline">
+
+  <!-- Central river background -->
+  <div class="river">
+    <svg viewBox="0 0 60 2400" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="riverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7a8052" stop-opacity="0.9"/>
+          <stop offset="35%" stop-color="#a3ab6e" stop-opacity="1"/>
+          <stop offset="70%" stop-color="#c9a567" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#b8593a" stop-opacity="0.9"/>
+        </linearGradient>
+        <linearGradient id="riverFill" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#7a8052" stop-opacity="0.3"/>
+          <stop offset="50%" stop-color="#a3ab6e" stop-opacity="0.35"/>
+          <stop offset="100%" stop-color="#b8593a" stop-opacity="0.3"/>
+        </linearGradient>
+      </defs>
+      <!-- Meandering vertical river -->
+      <path d="M 30 0
+               C 30 100, 18 200, 30 300
+               S 42 500, 30 600
+               S 18 800, 30 900
+               S 42 1100, 30 1200
+               S 18 1400, 30 1500
+               S 42 1700, 30 1800
+               S 18 2000, 30 2100
+               S 30 2300, 30 2400"
+            stroke="url(#riverGrad)" stroke-width="2.5" fill="none"/>
+      <!-- Subtle fill envelope -->
+      <path d="M 26 0
+               C 26 100, 14 200, 26 300
+               S 38 500, 26 600
+               S 14 800, 26 900
+               S 38 1100, 26 1200
+               S 14 1400, 26 1500
+               S 38 1700, 26 1800
+               S 14 2000, 26 2100
+               S 26 2300, 26 2400
+               L 34 2400
+               C 34 2300, 34 2100, 34 2100
+               S 46 2000, 34 1800
+               S 22 1700, 34 1500
+               S 46 1400, 34 1200
+               S 22 1100, 34 900
+               S 46 800, 34 600
+               S 22 500, 34 300
+               S 34 100, 34 0
+               Z"
+            fill="url(#riverFill)" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <div class="phase-marker first">Phase I — Activation</div>
+
+  <!-- M1 — left -->
+  <div class="row left" data-month="1" data-slate="0" data-agile="3900">
+    <div class="event">
+      <div class="event-month">M01 · Jun 2026</div>
+      <div class="event-title">NCNDA & MSA signed</div>
+      <div class="event-desc">Retainer activates. First €3,900 invoiced in advance. Intro calls, internal kickoff, market briefing delivered.</div>
+      <span class="event-trigger">Retainer</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€3,900</span></div>
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val neutral">€0</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M2 — right -->
+  <div class="row right milestone-row" data-month="2" data-slate="0" data-agile="13900">
+    <div class="spacer"></div>
+    <div class="river-dot milestone"></div>
+    <div class="event milestone">
+      <div class="event-month">M02 · Jul 2026</div>
+      <div class="event-title">SCD-001: Ukraine pathway</div>
+      <div class="event-desc">Formal disclosure of Ukraine combat-testing channel + named unit contact. Slate has 30 days. <em>Pursued on day 18</em> — SOW drafted.</div>
+      <span class="event-trigger">SCD + Retainer</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€3,900</span></div>
+        <div class="flow-item"><span class="flow-label">SCD</span><span class="flow-val neutral">Pursued</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M3 — left -->
+  <div class="row left" data-month="3" data-slate="0" data-agile="27900">
+    <div class="event milestone">
+      <div class="event-month">M03 · Aug 2026</div>
+      <div class="event-title">Ukraine SOW executed</div>
+      <div class="event-desc">€10k origination fee on testing MOU signature + €4k/mo mgmt. Croatian MOD SOW also signed (2.5% success fee, no upfront).</div>
+      <span class="event-trigger">Project SOW × 2</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€17,900</span></div>
+        <div class="flow-item"><span class="flow-label">Cumulative</span><span class="flow-val neutral">€25.7k</span></div>
+      </div>
+    </div>
+    <div class="river-dot milestone"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M4 — right -->
+  <div class="row right" data-month="4" data-slate="0" data-agile="35800">
+    <div class="spacer"></div>
+    <div class="river-dot"></div>
+    <div class="event">
+      <div class="event-month">M04 · Sep 2026</div>
+      <div class="event-title">SCD-002: Estonian Defence League</div>
+      <div class="event-desc">Civilian/reservist channel identified. Pursued. Ukraine testing active — first vests in field. Retainer + mgmt continue.</div>
+      <span class="event-trigger">SCD + Retainer + SOW</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€7,900</span></div>
+        <div class="flow-item"><span class="flow-label">Active SCDs</span><span class="flow-val neutral">2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase-marker">Phase II — Execution</div>
+
+  <!-- M5 — left -->
+  <div class="row left" data-month="5" data-slate="0" data-agile="43700">
+    <div class="event">
+      <div class="event-month">M05 · Oct 2026</div>
+      <div class="event-title">SCD-003: Slovenian tender</div>
+      <div class="event-desc">Disclosed via integrator pathway. <em>Slate declines on day 24</em> — concept reverts to Agile Armour. Free to pitch elsewhere.</div>
+      <span class="event-trigger">SCD declined</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€7,900</span></div>
+        <div class="flow-item"><span class="flow-label">SCD-003</span><span class="flow-val neutral">Reverted</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M6 — right · WINDFALL -->
+  <div class="row right" data-month="6" data-slate="180000" data-agile="71000">
+    <div class="spacer"></div>
+    <div class="river-dot windfall"></div>
+    <div class="event windfall">
+      <div class="event-month">M06 · Nov 2026 · First revenue</div>
+      <div class="event-title">Estonia: €180k deal closes</div>
+      <div class="event-desc">From SCD-002. Commission at 13% = €23,400. Plus retainer + Ukraine mgmt. <em>Tail clock starts on this account.</em></div>
+      <span class="event-trigger">Commission · 13%</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">€180,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€31,300</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M7 — left -->
+  <div class="row left" data-month="7" data-slate="180000" data-agile="78900">
+    <div class="event">
+      <div class="event-month">M07 · Dec 2026</div>
+      <div class="event-title">SCD-004: German reservist channel</div>
+      <div class="event-desc">Disclosed. <em>No response from Slate in 30 days</em> — lapses, reverts to Agile Armour. Ukraine testing continues; case studies in production.</div>
+      <span class="event-trigger">SCD lapsed</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€7,900</span></div>
+        <div class="flow-item"><span class="flow-label">SCD-004</span><span class="flow-val neutral">Lapsed</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M8 — right -->
+  <div class="row right" data-month="8" data-slate="180000" data-agile="90800">
+    <div class="spacer"></div>
+    <div class="river-dot milestone"></div>
+    <div class="event milestone">
+      <div class="event-month">M08 · Jan 2027 · Closeout</div>
+      <div class="event-title">Ukraine case studies delivered</div>
+      <div class="event-desc">€8,000 deliverables fee. Total Ukraine SOW value: ~€50k. Marketing assets jointly owned; Slate gets perpetual licence.</div>
+      <span class="event-trigger">SOW deliverables</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate pays</span><span class="flow-val agile">€11,900</span></div>
+        <div class="flow-item"><span class="flow-label">Ukraine SOW</span><span class="flow-val neutral">Closed</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M9 — left -->
+  <div class="row left" data-month="9" data-slate="240000" data-agile="98700">
+    <div class="event">
+      <div class="event-month">M09 · Feb 2027</div>
+      <div class="event-title">Polish distributor opens</div>
+      <div class="event-desc">From SCD-005 (pursued M07). €60k wholesale flow at 10% = €6,000. Slovenia opportunity sold elsewhere by Agile Armour.</div>
+      <span class="event-trigger">Wholesale · 10%</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€9,900</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="phase-marker">Phase III — Yield</div>
+
+  <!-- M10 — right -->
+  <div class="row right" data-month="10" data-slate="300000" data-agile="106600">
+    <div class="spacer"></div>
+    <div class="river-dot"></div>
+    <div class="event">
+      <div class="event-month">M10 · Mar 2027</div>
+      <div class="event-title">German wholesale ramping</div>
+      <div class="event-desc">Second distributor active. €60k wholesale. Croatian MOD tender response submitted — decision expected M11.</div>
+      <span class="event-trigger">Wholesale + Retainer</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€9,900</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M11 — left · WINDFALL MOD WIN -->
+  <div class="row left" data-month="11" data-slate="4500000" data-agile="141600">
+    <div class="event windfall">
+      <div class="event-month">M11 · Apr 2027 · MOD WIN</div>
+      <div class="event-title">Croatia awards €4.2M contract</div>
+      <div class="event-desc">2.5% success fee = €105k total, paid in 3 milestones. Milestone 1 (€35k) on contract signature hits this month.</div>
+      <span class="event-trigger">MOD success · 2.5%</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€4.2M</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€46,900</span></div>
+      </div>
+    </div>
+    <div class="river-dot windfall"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M12 — right -->
+  <div class="row right" data-month="12" data-slate="4560000" data-agile="156500">
+    <div class="spacer"></div>
+    <div class="river-dot"></div>
+    <div class="event">
+      <div class="event-month">M12 · May 2027 · Anniversary</div>
+      <div class="event-title">Annual indexation triggers</div>
+      <div class="event-desc">Retainer indexes (~3%). Polish + German distributors steady. Croatian first delivery underway. All systems running.</div>
+      <span class="event-trigger">Retainer + Wholesale</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€10,000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M13 — left -->
+  <div class="row left" data-month="13" data-slate="4620000" data-agile="166500">
+    <div class="event">
+      <div class="event-month">M13 · Jun 2027</div>
+      <div class="event-title">Estonia reorder + EU expansion</div>
+      <div class="event-desc">Estonian Defence League places €80k follow-on. Lithuanian conversations active. Civilian channel maturing.</div>
+      <span class="event-trigger">Commission · 13%</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€10,000</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <div class="phase-marker">Phase IV — Tail</div>
+
+  <!-- M14 — right · WINDFALL milestone -->
+  <div class="row right" data-month="14" data-slate="4680000" data-agile="201500">
+    <div class="spacer"></div>
+    <div class="river-dot windfall"></div>
+    <div class="event windfall">
+      <div class="event-month">M14 · Jul 2027 · Milestone 2</div>
+      <div class="event-title">Croatia: first delivery accepted</div>
+      <div class="event-desc">€35k second MOD milestone triggers. Standard wholesale month otherwise. <em>Cumulative comp to Agile crosses €200k.</em></div>
+      <span class="event-trigger">MOD milestone</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€45,000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M15 — left -->
+  <div class="row left" data-month="15" data-slate="4740000" data-agile="211500">
+    <div class="event">
+      <div class="event-month">M15 · Aug 2027</div>
+      <div class="event-title">Steady state · distributor flow</div>
+      <div class="event-desc">Routine. €60k wholesale, retainer, commissions on Estonia reorders. No new SCDs — building depth on existing accounts.</div>
+      <span class="event-trigger">Retainer + Wholesale</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€10,000</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M16 — right · EXIT -->
+  <div class="row right" data-month="16" data-slate="4800000" data-agile="221500">
+    <div class="spacer"></div>
+    <div class="river-dot exit"></div>
+    <div class="event exit">
+      <div class="event-month">M16 · Sep 2027 · Structural shift</div>
+      <div class="event-title">Slate gives 30-day notice</div>
+      <div class="event-desc">Internal restructure: Slate builds in-house EU team. Retainer ends M17. <em>Tail clause activates — 36 months on every introduced account.</em></div>
+      <span class="event-trigger">Exit · Tail begins</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€10,000</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- M17 — left -->
+  <div class="row left" data-month="17" data-slate="4860000" data-agile="231500">
+    <div class="event">
+      <div class="event-month">M17 · Oct 2027 · Last retainer</div>
+      <div class="event-title">Final advisory month</div>
+      <div class="event-desc">Last €3,900 retainer paid. Handover docs delivered to Slate's new EU lead. Commissions continue on Estonian, Polish, German, Croatian accounts.</div>
+      <span class="event-trigger">Retainer (final) + Tail</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€10,000</span></div>
+      </div>
+    </div>
+    <div class="river-dot"></div>
+    <div class="spacer"></div>
+  </div>
+
+  <!-- M18 — right · WINDFALL -->
+  <div class="row right" data-month="18" data-slate="4920000" data-agile="282500">
+    <div class="spacer"></div>
+    <div class="river-dot windfall"></div>
+    <div class="event windfall">
+      <div class="event-month">M18 · Nov 2027 · Tail in motion</div>
+      <div class="event-title">Croatia M3 + tail commissions</div>
+      <div class="event-desc">Final Croatian milestone (€35k). No retainer. Pure commission flow now: ~€16k/mo across active accounts. <em>Tail runs through 2030.</em></div>
+      <span class="event-trigger">Tail commission</span>
+      <div class="event-flow">
+        <div class="flow-item"><span class="flow-label">Slate rev</span><span class="flow-val slate">+€60,000</span></div>
+        <div class="flow-item"><span class="flow-label">Agile earns</span><span class="flow-val agile">€51,000</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footnote">
+  <em>Note:</em> Figures are illustrative of a realistic mid-case scenario, not a forecast. Actual outcomes depend on tender results, channel performance, currency, and execution. The structure shown reflects the 20 May 2026 commercial summary; specific commission percentages, fees, and tail durations may be adjusted in final SOWs and the executed MSA. Tap any event to lock the ticker to that month.
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="ticker-block">
+      <div class="label">Slate revenue · cumulative</div>
+      <div class="value slate" id="slateVal">€0</div>
+      <div class="sub" id="slateNote">Pre-engagement</div>
+    </div>
+    <div class="ticker-block">
+      <div class="label">Agile Armour comp · cumulative</div>
+      <div class="value agile" id="agileVal">€0</div>
+      <div class="sub" id="agileNote">Retainer pending</div>
+    </div>
+  </div>
+  <div class="ticker-bottom">
+    <div class="ticker-phase">
+      <span style="color: var(--ink-faint);">Take rate:</span> <strong id="ratioVal">—</strong>
+    </div>
+    <div class="ticker-phase">
+      <strong id="phaseVal">M01 · Activation</strong>
+    </div>
+  </div>
+</div>
+
+<script>
+  const rows = Array.from(document.querySelectorAll('.row[data-month]')).map(el => ({
+    month: parseInt(el.dataset.month),
+    slate: parseInt(el.dataset.slate),
+    agile: parseInt(el.dataset.agile),
+    el: el
+  })).sort((a, b) => a.month - b.month);
+
+  const phases = [
+    { range: [1, 4], name: 'Activation' },
+    { range: [5, 9], name: 'Execution' },
+    { range: [10, 13], name: 'Yield' },
+    { range: [14, 18], name: 'Tail' }
+  ];
+
+  const monthDates = ['Jun 2026','Jul 2026','Aug 2026','Sep 2026','Oct 2026','Nov 2026','Dec 2026','Jan 2027','Feb 2027','Mar 2027','Apr 2027','May 2027','Jun 2027','Jul 2027','Aug 2027','Sep 2027','Oct 2027','Nov 2027'];
+
+  const notes = {
+    1: ['Pre-engagement', 'Retainer begins'],
+    2: ['No revenue yet', 'SCD framework live'],
+    3: ['Projects launched', 'Two SOWs active'],
+    4: ['Testing in field', 'Two SCDs active'],
+    5: ['SCD-003 reverted', 'Pure retainer + SOW'],
+    6: ['First commercial win', 'Estonia commission triggers'],
+    7: ['Estonia steady', 'SCD lapsed'],
+    8: ['Ukraine SOW closed', 'Marketing assets delivered'],
+    9: ['Wholesale begins', 'Multi-channel revenue'],
+    10: ['Two distributors live', 'MOD bid submitted'],
+    11: ['MOD contract awarded', 'Success fee activates'],
+    12: ['Year 1 close', 'All channels running'],
+    13: ['Estonia reorders', 'Channel maturity'],
+    14: ['Steady state', 'Milestone 2 paid'],
+    15: ['Pure routine', 'No new SCDs'],
+    16: ['Notice given', 'Tail clause active'],
+    17: ['Last retainer', 'Handover complete'],
+    18: ['Tail-only flow', '36-month protection running']
+  };
+
+  const slateVal = document.getElementById('slateVal');
+  const agileVal = document.getElementById('agileVal');
+  const ratioVal = document.getElementById('ratioVal');
+  const phaseVal = document.getElementById('phaseVal');
+  const slateNote = document.getElementById('slateNote');
+  const agileNote = document.getElementById('agileNote');
+
+  let lockedRow = null;
+
+  function fmt(n) {
+    if (n >= 1000000) return '€' + (n/1000000).toFixed(2) + 'M';
+    if (n >= 1000) return '€' + (n/1000).toFixed(1) + 'k';
+    return '€' + n;
+  }
+
+  function setTicker(row) {
+    const slate = row.slate;
+    const agile = row.agile;
+    slateVal.textContent = fmt(slate);
+    agileVal.textContent = fmt(agile);
+    if (slate > 0) {
+      const ratio = (agile / slate * 100).toFixed(1);
+      ratioVal.textContent = ratio + '%';
+    } else {
+      ratioVal.textContent = '—';
+    }
+    const phase = phases.find(p => row.month >= p.range[0] && row.month <= p.range[1]);
+    phaseVal.textContent = 'M' + String(row.month).padStart(2,'0') + ' · ' + (phase ? phase.name : '');
+    const noteForMonth = notes[row.month] || ['Active', 'Active'];
+    slateNote.textContent = noteForMonth[0] + ' · ' + monthDates[row.month - 1];
+    agileNote.textContent = noteForMonth[1];
+
+    rows.forEach(r => r.el.querySelector('.event').classList.remove('active'));
+    row.el.querySelector('.event').classList.add('active');
+  }
+
+  // Initial state
+  setTicker(rows[0]);
+
+  // Scroll-driven updates: pick the row closest to viewport center
+  function onScroll() {
+    if (lockedRow) return;
+    const viewportCenter = window.innerHeight / 2;
+    let closest = rows[0];
+    let minDist = Infinity;
+    for (const r of rows) {
+      const rect = r.el.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const dist = Math.abs(center - viewportCenter);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = r;
+      }
+    }
+    setTicker(closest);
+  }
+
+  let scrollTimer;
+  window.addEventListener('scroll', () => {
+    if (scrollTimer) cancelAnimationFrame(scrollTimer);
+    scrollTimer = requestAnimationFrame(onScroll);
+  }, { passive: true });
+
+  // Tap event to lock ticker to that month
+  rows.forEach(row => {
+    row.el.querySelector('.event').addEventListener('click', () => {
+      if (lockedRow && lockedRow.month === row.month) {
+        lockedRow = null;
+        onScroll();
+      } else {
+        lockedRow = row;
+        setTicker(row);
+      }
+    });
+  });
+
+  onScroll();
+</script>
+
+</body>
+</html>
